@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HamOS Yükleyici</title>
+<title>HamOS Installer</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
 <style>
   :root { --bg: #0f1420; --card: #182030; --text: #e6e9ef; --dim: #9aa3b2; --accent: #2f9e5b; }
@@ -18,30 +18,30 @@
 </head>
 <body>
 <main>
-  <h1>📻 HamOS Yükleyici</h1>
-  <p class="dim">M5Stack Cardputer / Cardputer ADV için amatör telsiz yazılımı. Kurulum tarayıcıdan yapılır; başka program gerekmez.</p>
+  <h1>📻 HamOS Installer</h1>
+  <p class="dim">Amateur radio software for M5Stack Cardputer / Cardputer ADV. Installation happens in the browser; no other program is required.</p>
 
   <div class="card">
     <ol>
-      <li>Chrome veya Edge ile açın (bilgisayarda).</li>
-      <li>Cardputer'ı USB-C kablosuyla takın.</li>
-      <li>Aşağıdaki düğmeye basıp listeden portu seçin.</li>
-      <li>Bitince cihaz yeniden başlar.</li>
+      <li>Open this page in Chrome or Edge on a computer.</li>
+      <li>Connect the Cardputer with a USB-C cable.</li>
+      <li>Press the button below and select the port.</li>
+      <li>The device restarts when installation finishes.</li>
     </ol>
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">HamOS'u yükle</button>
-      <span slot="unsupported">Bu tarayıcı USB'ye erişemiyor. Bilgisayarda Chrome veya Edge kullanın.</span>
-      <span slot="not-allowed">Sayfa https üzerinden açılmalı.</span>
+      <button slot="activate">Install HamOS</button>
+      <span slot="unsupported">This browser cannot access USB. Use Chrome or Edge on a computer.</span>
+      <span slot="not-allowed">The page must be opened over HTTPS.</span>
     </esp-web-install-button>
   </div>
 
   <div class="card">
-    <h3>Port görünmüyorsa</h3>
-    <p class="dim">Cardputer kapalıyken <b>G0</b> tuşunu basılı tutun, kabloyu takın, tuşu bırakın. Sonra tekrar deneyin. Yükleme bitince cihazı yan taraftaki düğmeyle yeniden başlatın.</p>
+    <h3>If the port is not visible</h3>
+    <p class="dim">With the Cardputer off, hold <b>G0</b>, connect the cable, then release the key. Try again. After installation, restart the device with the side button.</p>
     <h3>Ayarlar ve log</h3>
-    <p class="dim">Ayarlar, log ve resimler SD kartta durur; yükleme bunlara dokunmaz. "Cihazı sil" seçeneği yalnızca cihazın kendi belleğini siler.</p>
+    <p class="dim">Settings, logs and images remain on the SD card; installation does not touch them. The "Erase device" option erases only the device's internal memory.</p>
     <h3>SD kart</h3>
-    <p class="dim">Haritalar, bayraklar ve rehber sayfaları için depodaki <code>sdcard</code> klasörünün içeriğini kartın köküne kopyalayın.</p>
+    <p class="dim">Copy the contents of the repository's <code>sdcard</code> folder to the root of the card for maps, flags and guide pages.</p>
   </div>
 </main>
 </body>

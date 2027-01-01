@@ -26,7 +26,7 @@ Enter at least the following in the Settings app:
 
 - Grid locator: your location (example KM38nk). If there is a GPS, he will find it.
 
-- UTC offset: local time difference (3 for Turkey)
+- UTC offset: local time difference
 
 - WiFi SSID and password: for clock, DX cluster, APRS-IS, solar data
 

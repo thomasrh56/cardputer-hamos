@@ -1,4 +1,4 @@
-Doing #QSO: basic rules
+# Basic QSO rules
 
 ## Listen first
 
@@ -6,7 +6,7 @@ Listen for a while before starting to broadcast on a frequency. If it seems empt
 
 ## General call (CQ)
 
-On the phone: "CQ CQ CQ, this is TA3BLD, Tango Alfa Three Bravo Lima Delta, calls and listens." Say your call sign in the phonetic alphabet (there is a table in the Reference application).
+On voice: "CQ CQ CQ, this is TA3BLD, Tango Alfa Three Bravo Lima Delta, calling and listening." Say your call sign using the phonetic alphabet (there is a table in the Reference application).
 
 ## What is said in a QSO
 
@@ -18,7 +18,7 @@ On the phone: "CQ CQ CQ, this is TA3BLD, Tango Alfa Three Bravo Lima Delta, call
 
 - Thanks and closing: "73" (best wishes)
 
-## Don't give identification
+## Identification
 
 Give your call sign at regular intervals when starting, ending and long conversations (at least every 10 minutes in many countries). You can set a reminder with Settings > ID reminder min in HamOS.
 

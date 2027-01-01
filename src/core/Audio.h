@@ -1,5 +1,6 @@
-// Microphone capture and generated-audio playback. The microphone and the
-// speaker share one audio interface, so only one of them is active at a time.
+// Microphone or external line-input capture and generated-audio playback.
+// The capture source and speaker share one audio interface, so only one
+// microphone/line input or speaker mode is active at a time.
 #pragma once
 #include <cstddef>
 #include <cstdint>

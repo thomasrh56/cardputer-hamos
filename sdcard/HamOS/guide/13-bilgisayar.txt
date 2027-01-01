@@ -1,25 +1,25 @@
-# Bilgisayardan kontrol
+# Control from a computer
 
-Cardputer'ı USB kablosuyla bilgisayara takınca her şeyi oradan yapabilirsiniz: ekranı canlı görüp bilgisayar klavyesiyle yazmak, uygulama açmak, log, Meshtastic ve APRS mesajları, SD karttaki dosyalar, ayarlar, saat.
+Connect the Cardputer to a computer by USB to view the screen live, type with the computer keyboard, open applications, manage log, Meshtastic and APRS messages, SD card files, settings and clock.
 
-## Yol 1: PC programı
-- Python kurulu olmalı. Bir kez: pip install pyserial
-- Çalıştırın: python hamos_pc.py (tools/pc klasöründe)
-- Tarayıcıda panel açılır. Cardputer takılınca kendiliğinden bağlanır, çıkarıp takınca yeniden bağlanır.
+## Method 1: PC application
+- Python and pyserial are required: pip install pyserial
+- Run: python hamos_pc.py (in tools/pc)
+- A browser panel opens. The Cardputer connects automatically when plugged in and reconnects after unplugging and replugging.
 
-## Yol 2: Kurulumsuz
-- tools/pc/hamos.html dosyasını Chrome veya Edge ile açın.
-- İlk sefer "Cihaza bağlan (USB)" düğmesine basıp portu seçin. Sonra takar takmaz bağlanır.
+## Method 2: No installation
+- Open tools/pc/hamos.html in Chrome or Edge.
+- On the first use, click "Connect to device (USB)" and select the port. Later it connects automatically when plugged in.
 
-## Yol 3: WiFi, kablosuz
-- Settings: WiFi adını ve şifresini girin, Web UI = 1 yapın.
-- Aynı ağdaki telefon veya bilgisayarda http://cihazın-adresi açın (adres Settings'te görünür).
-- Telefonda ekranın altındaki kutuya yazıp Yaz'a basın.
-- Ağı başkalarıyla paylaşıyorsanız Web UI password girin (kullanıcı adı: hamos).
+## Method 3: WiFi
+- In Settings, enter the WiFi name and password and set Web UI = 1.
+- On a phone or computer on the same network, open http://device-address (the address appears in Settings).
+- On the phone, type in the box at the bottom of the screen and press Send.
+- If the network is shared, set a Web UI password (username: hamos).
 
-## Panelde neler var
-- Ekran: canlı görüntü, ESC, TAB, ENTER, DEL ve ok tuşları, uygulama düğmeleri, ekran görüntüsü
-- Log: QSO ekle, sil, ara, ADIF indir ve içe aktar
-- Meshtastic ve APRS: mesajlar, gönderme, istasyon listesi, beacon
-- Dosyalar: SD kartta gezin, yükleyin, indirin, silin, klasör açın
-- Ayarlar: tüm ayarlar; Durum: pil, bellek, GPS, WiFi; saati PC'den ayarlama
+## Panel features
+- Screen: live view, ESC, TAB, ENTER, DEL and arrow keys, application buttons and screenshot
+- Log: add, delete, search, download and import ADIF
+- Meshtastic and APRS: messages, sending, station list and beacon
+- Files: browse, upload, download and delete SD card files and create folders
+- Settings: all settings; Status: battery, memory, GPS and WiFi; set clock from PC

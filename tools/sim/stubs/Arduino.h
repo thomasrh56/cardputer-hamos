@@ -21,6 +21,7 @@
 extern uint32_t sim_ms;
 long long sim_utc_ms();         // the simulator's UTC clock (defined in sim.cpp)
 inline uint32_t millis() { return sim_ms; }
+inline uint32_t micros() { return sim_ms * 1000u; }
 inline void delay(int) {}
 // Pin levels: what HamOS wrote, and what the script sets for inputs.
 inline int sim_pin_out[64];
@@ -29,6 +30,8 @@ inline int sim_pin_in[64] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 
 inline void pinMode(int, int) {}
 inline void digitalWrite(int pin, int v) { if (pin >= 0 && pin < 64) sim_pin_out[pin] = v; }
 inline int digitalRead(int pin) { return pin >= 0 && pin < 64 ? sim_pin_in[pin] : 1; }
+inline int sim_adc[64];
+inline int analogRead(int pin) { return pin >= 0 && pin < 64 ? sim_adc[pin] : 2048; }
 inline void configTime(long, int, const char*, const char* = nullptr) {}
 inline uint32_t esp_random() { return (uint32_t)rand() * 2654435761u + (uint32_t)rand(); }
 
