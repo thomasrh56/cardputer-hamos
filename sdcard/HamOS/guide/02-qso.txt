@@ -1,24 +1,35 @@
-# QSO yapmak: temel kurallar
+Doing #QSO: basic rules
 
-## Önce dinleyin
-Bir frekansta yayına başlamadan önce bir süre dinleyin. Boş görünüyorsa sorun: telefonda "Bu frekans kullanılıyor mu?", CW'de "QRL?". Cevap gelmezse çağrı yapabilirsiniz.
+## Listen first
 
-## Genel çağrı (CQ)
-Telefonda: "CQ CQ CQ, burası TA3BLD, Tango Alfa Üç Bravo Lima Delta, çağrı yapıyor ve dinliyor." Çağrı işaretinizi fonetik alfabeyle söyleyin (Reference uygulamasında tablo var).
+Listen for a while before starting to broadcast on a frequency. If it seems empty, the problem is: "Is this frequency used?" on the phone, "QRL?" on the CW. If you don't get an answer, you can call.
 
-## Bir QSO'da neler söylenir
-- Karşı istasyonun ve kendi çağrı işaretiniz
-- Sinyal raporu: RST (telefonda 59, CW'de 599 gibi)
-- İsim ve konum (QTH)
-- Teşekkür ve kapanış: "73" (iyi dilekler)
+## General call (CQ)
 
-## Kimlik verme
-Yayına başlarken, bitirirken ve uzun görüşmelerde belirli aralıklarla çağrı işaretinizi verin (birçok ülkede en az 10 dakikada bir). HamOS'ta Settings > ID reminder min ile hatırlatıcı kurabilirsiniz.
+On the phone: "CQ CQ CQ, this is TA3BLD, Tango Alfa Three Bravo Lima Delta, calls and listens." Say your call sign in the phonetic alphabet (there is a table in the Reference application).
 
-## Log tutmak
-Her QSO için tarih, UTC saat, frekans, mod, çağrı işareti ve raporlar yazılır. HamOS Logbook bunları standart ADIF dosyasına yazar; dosyayı bilgisayardaki log programına veya LoTW, eQSL, QRZ gibi servislere aktarabilirsiniz.
+## What is said in a QSO
 
-## Kibarlık
-- Kalabalık bir DX istasyonunu sabırla çağırın, sürekli üst üste çağırmayın.
-- "Up 1" gibi talimatlara uyun: DX başka frekansı dinliyorsa onun frekansında yayın yapmayın.
-- Gücü gerektiği kadar kullanın.
+- Your opposite station and your own call sign
+
+- Signal report: RST (such as 59 on phone, 599 on CW)
+
+- Name and location (QTH)
+
+- Thanks and closing: "73" (best wishes)
+
+## Don't give identification
+
+Give your call sign at regular intervals when starting, ending and long conversations (at least every 10 minutes in many countries). You can set a reminder with Settings > ID reminder min in HamOS.
+
+## Keeping a log
+
+Date, UTC time, frequency, mode, call sign and reports are written for each QSO. HamOS Logbook writes them to the standard ADIF file; you can transfer the file to the log program on the computer or to services such as LoTW, eQSL, QRZ.
+
+## Politeness
+
+- Call a crowded DX station patiently, don't call it constantly.
+
+- Follow instructions such as "Up 1": If DX is listening to another frequency, do not broadcast on its frequency.
+
+- Use power as needed.
