@@ -1,28 +1,41 @@
-# HamOS kullanımı
+#Use of HamOS
 
-HamOS, Cardputer ADV için amatör telsiz araç takımıdır. Açılışta uygulama kutucukları görünür; ok tuşlarıyla seçip ENTER ile açarsınız.
+HamOS is an amateur radio tool set for Cardputer ADV. Application boxes appear on startup; you select with arrow keys and open with ENTER.
 
-## Tuşlar
-- ; . , / : yukarı, aşağı, sol, sağ (Fn ile veya Fn olmadan)
-- ENTER: aç, düzenle, kaydet, gönder
-- TAB: sonraki alan veya sayfa
-- ` (veya Fn + `): vazgeç, ana ekrana dön
-- Fn + ; ve Fn + . : metin yazılan ekranlarda kaydırma
+## Keys
 
-## Durum çubuğu
-Üst satırda UTC saat, okunmamış Meshtastic (M) ve APRS (A) mesajları, GPS, WiFi ve pil durumu görünür. Ekran bir dakika tuşa basılmazsa kararır; herhangi bir tuş geri açar.
+- ; . , / : up, down, left, right (with or without Fn)
 
-## İlk ayarlar
-Settings uygulamasında en az şunları girin:
-- Callsign: çağrı işaretiniz
-- Grid locator: konumunuz (örnek KM38nk). GPS varsa kendisi bulur.
-- UTC offset: yerel saat farkı (Türkiye için 3)
-- WiFi SSID ve şifre: saat, DX cluster, APRS-IS, güneş verisi için
+- ENTER: open, edit, save, send
 
-## SD kart
-Ayarlar, log, haritalar, bayraklar ve bu rehber SD karttaki /HamOS klasöründedir. Repodaki sdcard klasörünün içeriğini kartın köküne kopyalayın. Kart yoksa HamOS çalışır ama hiçbir şey kaydedilmez.
+- TAB: next field or page
 
-## Web arayüzü
-Settings içinde Web UI = 1 yaparsanız telefon veya bilgisayardan log indirebilir, ayarları düzenleyebilir, Meshtastic mesajı gönderebilir ve yeni yazılım yükleyebilirsiniz. Ortak ağlarda mutlaka Web UI password belirleyin.
+- ` (or Fn + `): give up, return to home screen
 
-> Bu rehberdeki frekans ve kurallar genel bilgidir. Lisans sınıfınızın ve ülkenizin yönetmeliği her zaman önce gelir.
+- Fn + ; and Fn + . : scrolling on text screens
+
+## Status bar
+
+The top line shows UTC time, unread Meshtastic (M) and APRS (A) messages, GPS, WiFi, and battery status. The screen will go black if the button is not pressed for a minute; any key will turn back on.
+
+## Initial settings
+
+Enter at least the following in the Settings app:
+
+- Callsign: your call sign
+
+- Grid locator: your location (example KM38nk). If there is a GPS, he will find it.
+
+- UTC offset: local time difference (3 for Turkey)
+
+- WiFi SSID and password: for clock, DX cluster, APRS-IS, solar data
+
+## SD card
+
+Settings, log, maps, flags and this guide are in the /HamOS folder on the SD card. Copy the contents of the sdcard folder in the repo to the root of the card. If there is no card, HamOS works, but nothing is saved.
+
+## Web interface
+
+If you do Web UI = 1 in Settings, you can download logs from phone or computer, edit settings, send Meshtastic messages and install new software. Be sure to set a Web UI password in public networks.
+
+> Frequency and rules in this guide are general information. The regulation of your undergraduate class and country always comes first.
