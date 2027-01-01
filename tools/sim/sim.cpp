@@ -1356,7 +1356,7 @@ int main() {
         mbedtls_sha256_finish(&c, sum);
         char hex[65];
         for (int i = 0; i < 32; i++) snprintf(hex + i * 2, 3, "%02x", sum[i]);
-        std::string rel = std::string(R"({"tag_name":"v9.1.0","name":"HamOS 9.1","body":"## What's new\r\n* POTA and SOTA spots\r\n* Emergency mode\r\n* Turkish menus\r\n\r\n**Full Changelog**: v0.8.0...v9.1.0",)") +
+        std::string rel = std::string(R"({"tag_name":"v9.1.0","name":"HamOS 9.1","body":"## What's new\r\n* POTA and SOTA spots\r\n* Emergency mode\r\n* English interface\r\n\r\n**Full Changelog**: v0.8.0...v9.1.0",)") +
                           R"("assets":[{"url":"https://api.github.com/repos/TA3BLD/cardputer-hamos/releases/assets/7","name":"hamOS_0x0.bin","size":9},{"url":"https://api.github.com/repos/TA3BLD/cardputer-hamos/releases/assets/8","name":"hamOS_9_1.bin","size":)" +
                           std::to_string(fw.size()) + R"(,"digest":"sha256:)" + hex +
                           R"(","browser_download_url":"https://github.com/TA3BLD/cardputer-hamos/releases/download/v9.1.0/hamOS_9_1.bin"}]})";
@@ -1505,9 +1505,9 @@ int main() {
         // Setup wizard: walk through, keeping every answer
         open("Setup wizard");
         shot("setup");
-        for (int i = 0; i < 8; i++) enter();
+        for (int i = 0; i < 7; i++) enter();
         EXPECT(current == &homeApp && config::get("setup_done") == "1" && config::get("callsign") == "TA3BLD" &&
-               config::get("lang") == "en" && config::get("lora_mode") == "mesh");
+               config::get("lora_mode") == "mesh");
 
         // Profiles: Field, then back to Home
         open("Profiles");
@@ -1877,23 +1877,7 @@ int main() {
         config::set("log_udp", "");
     }
 
-    // ---- The same screens in Turkish (the device's default language) ----
-    {
-        config::set("lang", "tr");
-        settings::apply(settings::LANG);
-        usb::handle("{\"id\":1,\"cmd\":\"app.open\",\"name\":\"home\"}");
-        run(200);
-        EXPECT(std::string(logbookApp.name()) == "Log defteri");
-        shot("tr-launcher");
-        for (const char* app : {"Log defteri", "Acil durum", "Ayarlar", "POTA/SOTA"}) {
-            usb::handle(std::string("{\"id\":1,\"cmd\":\"app.open\",\"name\":\"") + app + "\"}");
-            run(300);
-            EXPECT(std::string(current->name()) == app);
-            shot((std::string("tr-") + (app[0] == 'L' ? "logbook" : app[0] == 'A' && app[1] == 'c' ? "emergency" : app[0] == 'A' ? "settings" : "pota")).c_str());
-        }
-        config::set("lang", "en");
-        settings::apply(settings::LANG);
-    }
+    // The interface is English-only.
 
     if (failures) fprintf(stderr, "%d simulator checks FAILED\n", failures);
     else fprintf(stderr, "all simulator checks passed\n");

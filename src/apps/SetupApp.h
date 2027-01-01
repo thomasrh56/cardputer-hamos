@@ -8,7 +8,7 @@
 #include "core/Settings.h"
 #include "core/Ui.h"
 
-// First start: language, callsign, locator, WiFi, LoRa use - one question per
+// First start: callsign, locator, WiFi, LoRa use - one question per
 // screen. Opens by itself while no callsign is set; can be run again later.
 class SetupApp : public App {
 public:
@@ -97,11 +97,9 @@ private:
         bool upper;
     };
     static const std::vector<Step>& steps() {
-        static const char* const langs[] = {"Türkçe", "English", nullptr};
         static const char* const lora[] = {"Meshtastic", "LoRa-APRS", "off", nullptr};
         static const char* const regions[] = {"EU_868", "EU_433", "US", nullptr};
         static const std::vector<Step> s = {
-                {"lang", "Language", "Can be changed later in Settings.", langs, false},
                 {"callsign", "Your callsign", "Used for the log, APRS, FT8, the mesh name.", nullptr, true},
                 {"grid", "Your locator", "6 characters, e.g. KM38nk. G takes it from the GPS when it has a fix.", nullptr, false},
                 {"wifi_ssid", "WiFi name", "Empty: no WiFi (clock from GPS then).", nullptr, false},
@@ -124,8 +122,7 @@ private:
         std::string key = s.key;
         if (key == "done") return;
         std::string v = config::get(key);
-        if (key == "lang") choice_ = config::get("lang", "tr") == "en" ? 1 : 0;
-        else if (key == "lora_mode") choice_ = config::get("mesh_on", "1") == "0" ? 2 : config::get("lora_mode", "mesh") == "aprs" ? 1 : 0;
+        if (key == "lora_mode") choice_ = config::get("mesh_on", "1") == "0" ? 2 : config::get("lora_mode", "mesh") == "aprs" ? 1 : 0;
         else if (key == "mesh_region") choice_ = v == "EU_433" ? 1 : v == "US" ? 2 : 0;
         else input_.value = v;
     }
@@ -133,10 +130,7 @@ private:
     void store() {
         std::string key = steps()[step_].key;
         if (key == "done") return;
-        if (key == "lang") {
-            config::set("lang", choice_ == 1 ? "en" : "tr");
-            settings::apply(settings::LANG);
-        } else if (key == "lora_mode") {
+        if (key == "lora_mode") {
             config::set("lora_mode", choice_ == 1 ? "aprs" : "mesh");
             config::set("mesh_on", choice_ == 2 ? "0" : "1");
         } else if (key == "mesh_region") {

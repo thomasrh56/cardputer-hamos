@@ -33,7 +33,7 @@ An amateur radio toolkit for the M5Stack Cardputer ADV (with or without the LoRa
 | Morse | Practice by typing or with a paddle / straight key (the dots and dashes show as you key), and a Koch-method trainer you answer by typing or keying; its own speed | |
 | UTC Clock | UTC and local time | |
 | Reference | Q codes, phonetic alphabet, RST, band edges | |
-| Guide | Reading pages in Turkish from the SD card: band plan, FT8, APRS, Meshtastic, propagation, satellites, digital modes, antennas, emergency, Morse | SD card |
+| Guide | Reading English pages from the SD card: band plan, FT8, APRS, Meshtastic, propagation, satellites, digital modes, antennas, emergency, Morse | SD card |
 | Countries | Flag, prefixes, short and long path with compass, sunrise and sunset, logged or not | SD card for flags |
 | POTA/SOTA | Live spots (tune the radio with T), parks and summits near you, today's activation count, spotting yourself on pota.app | WiFi |
 | PSK Reporter | Who heard you in the last hour; reports your FT8 decodes | WiFi |
@@ -58,7 +58,7 @@ An amateur radio toolkit for the M5Stack Cardputer ADV (with or without the LoRa
 | Update | Checks GitHub for a new release; installs only after you confirm; returns to the old version if the new one fails to start | WiFi |
 | Emergency | SOS over mesh / LoRa-APRS / APRS-IS with repeats, status messages, safety timer, siren, light, battery saver, alerts for others' calls. Hold G0 for 2 s from anywhere | |
 
-The interface is in English or Turkish: the setup wizard asks on the first start (later: Settings, Language tr/en). HamOS starts on a home screen (clock, station, battery, WiFi, GPS; TAB for a map, your position and the latest messages); ENTER or `` ` `` opens the app menu, and after 30 s idle in the menu it goes back home. A WiFi app scans for networks and shows the address (`http://hamos.local`). Fn + `=` / `-` changes the volume and Fn + `]` / `[` the brightness on any screen (a level bar shows, the setting is saved; hold to keep changing); held arrow keys repeat. There is one volume for everything: beeps, sidetone and the audio sent to the radio. In the app menu TAB switches groups, typing searches by name and Fn+ENTER marks favourites. The status bar shows UTC time, unread mesh (`M3`) and APRS (`A1`) messages, GPS fix, WiFi and battery. Turkish letters (ç ğ ı İ ö ş ü) are shown everywhere; the built-in font lacks them, so HamOS draws them itself. The screen dims after a minute without key presses.
+The interface is in English. HamOS starts on a home screen (clock, station, battery, WiFi, GPS; TAB for a map, your position and the latest messages); ENTER or `` ` `` opens the app menu, and after 30 s idle in the menu it goes back home. A WiFi app scans for networks and shows the address (`http://hamos.local`). Fn + `=` / `-` changes the volume and Fn + `]` / `[` the brightness on any screen (a level bar shows, the setting is saved; hold to keep changing); held arrow keys repeat. There is one volume for everything: beeps, sidetone and the audio sent to the radio. In the app menu TAB switches groups, typing searches by name and Fn+ENTER marks favourites. The status bar shows UTC time, unread mesh (`M3`) and APRS (`A1`) messages, GPS fix, WiFi and battery. The screen dims after a minute without key presses.
 
 ## SD card
 
@@ -100,7 +100,9 @@ pio run -e cardputer-adv -t upload     # if no port shows up: hold G0 while plug
 
 ## Audio
 
-The sound modes (FT8, SSTV, PSK31, RTTY, CW, APRS modem) listen through the Cardputer's microphone: hold it next to the receiver's speaker. They send through the speaker and the headphone jack; the jack into the radio's microphone or data input with VOX is the cleanest way. Keep the level low enough that the radio's ALC does not act. Acoustic coupling works but is the weak point; it has not been tried on real radios yet.
+The sound modes (FT8, SSTV, PSK31, RTTY, CW, APRS modem) listen through the Cardputer's microphone by default: hold it next to the receiver's speaker. For a wired receive path, set `Audio input` to `port_a`. This uses the on-device Port A GPIO G1. Connect the radio receiver or external audio encoder through an appropriate level-shifting, DC-blocking, and attenuation interface; do not connect a line-level or radio output directly to the ESP32 GPIO. Port A cannot be shared with CAT, PTT/key, paddle, or weather functions. The LoRa cap port is unchanged and is not a line-input source.
+
+They send through the speaker and the headphone jack; the jack into the radio's microphone or data input with VOX is the cleanest way. Keep the level low enough that the radio's ALC does not act. Acoustic coupling works but wired line input is preferred when a suitable isolated line-in adapter is available.
 
 ## Apps in detail
 
@@ -171,7 +173,7 @@ Plug the Cardputer into a computer with the USB cable and control all of it from
 Three ways to open the same panel:
 
 1. **PC program**: `pip install pyserial`, then `python tools/pc/hamos_pc.py`. It opens the panel in the browser, finds the Cardputer by itself and reconnects whenever it is plugged in again. Windows, macOS and Linux.
-2. **Without installing anything**: open `tools/pc/hamos.html` in Chrome or Edge and press *Cihaza bağlan (USB)* once; after that it connects as soon as the Cardputer is plugged in.
+2. **Without installing anything**: open `tools/pc/hamos.html` in Chrome or Edge and press *Connect to device (USB)* once; after that it connects as soon as the Cardputer is plugged in.
 3. **Over WiFi, without a cable**: set `Web UI` = 1 and open `http://<device address>` (shown in Settings) on a phone or PC in the same network. A text box lets you type on a phone. Set a `Web UI password` if others share the network (user `hamos`).
 
 The link is newline-separated JSON over the USB serial port (`src/core/Usb.h` lists the commands); over WiFi the same requests go to `POST /api`. The Cardputer's display cannot be read back, so the screen is mirrored by sending each drawing step, not pixels. `tools/pc/embed.py` puts `hamos.html` into the firmware (`src/core/WebPage.h`); run it after changing the page. `tools/sim/devsim.cpp` is a "device" on the PC for trying the panel without hardware.

@@ -1,40 +1,45 @@
-# Telsize bağlanma
+# Connecting to a radio
 
-HamOS telsizin frekansını ve modunu okuyabilir, telsizi ayarlayabilir, PTT'ye basabilir ve CW gönderebilir. Ayarlar > Rig type ile seçilir.
+HamOS can read and set the radio frequency and mode, use PTT and send CW. Select the radio under Settings > Rig type.
 
-## Bağlantı tipleri
-- rigctld: PC veya Raspberry Pi'de Hamlib rigctld çalışır, Rig host = adresi. Kablo gerekmez, WiFi gerekir.
-- civ: Icom CI-V kablosu Grove portuna. CI-V address: IC-7300 = 94, IC-705 = A4, IC-9700 = A2, IC-7100 = 88.
-- ft817: Yaesu FT-817 / 857 / 897 CAT kablosu.
-- kenwood: Kenwood ve Elecraft (TS-480, TS-590, K3, KX2, KX3).
-- yaesu: yeni Yaesu (FT-991, FT-891, FT-710, FTDX10).
-- ic705: IC-705 Bluetooth ile, kablosuz.
-- CAT baud rate boşsa: civ 19200, ft817 9600, diğerleri 38400. Telsizdeki ayarla aynı olmalı.
+## Connection types
+- rigctld: Run Hamlib rigctld on a PC or Raspberry Pi, and set Rig host to its address. No cable is required, but WiFi is.
+- civ: Icom CI-V cable at the Grove port. CI-V address: IC-7300 = 94, IC-705 = A4, IC-9700 = A2, IC-7100 = 88.
+- ft817: Yaesu FT-817 / 857 / 897 CAT cable.
+- kenwood: Kenwood and Elecraft (TS-480, TS-590, K3, KX2, KX3).
+- yaesu: newer Yaesu (FT-991, FT-891, FT-710, FTDX10).
+- ic705: wireless IC-705 Bluetooth.
+- If CAT baud rate is blank: civ 19200, ft817 9600, others 38400. Match the setting in the radio.
 
-## Grove portu kablolaması
-G1: telsizden gelen veri, G2: telsize giden veri, GND: toprak. Cardputer 3.3 V'tur.
-- CI-V tek kablodur: G1 doğrudan CI-V hattına; G2 bir diyotla (1N4148, katot G2 tarafında, anot CI-V hattında) aynı hatta. Ya da hazır bir CI-V arayüzü kullanın.
-- 5 V TTL çıkışlı telsizlerde (FT-817 ACC) G1'e gelen hattı 10k/20k bölücüyle 3.3 V'a indirin.
-- RS-232 (DB9) portlu telsizlerde MAX3232 dönüştürücü gerekir.
-- USB'li telsizler (IC-7300 USB, FT-991 USB) Cardputer'a doğrudan bağlanamaz: telsizin arka CI-V / CAT soketini veya rigctld'yi kullanın.
+## Grove cable
+G1 receives data from the radio, G2 sends data to the radio, and GND is ground. Cardputer is 3.3 V.
+- CI-V uses one line: connect G1 directly to CI-V; connect G2 to the same line through a diode (1N4148, cathode toward G2, anode toward CI-V), or use a ready-made CI-V interface.
+- For radios with 5 V TTL output (FT-817 ACC), use a 10k/20k divider to reduce G1 to 3.3 V.
+- Radios with an RS-232 (DB9) port require a MAX3232 converter.
+- USB radios (IC-7300 USB, FT-991 USB) cannot connect directly to Cardputer: use the rear CI-V/CAT socket or rigctld.
 
 ## IC-705 Bluetooth
-1. Rig type = ic705 yapın.
-2. IC-705'te: MENU > SET > Bluetooth Set > Bluetooth: ON, sonra <<Pairing Reception>>.
-3. HamOS "HamOS-Cardputer" adıyla eşleşir. İlk seferden sonra kendiliğinden bağlanır.
-4. Telsiz uygulamasında frekans görünüyorsa bağlantı tamamdır.
+1. Set Rig type = ic705.
+2. On the IC-705: MENU > SET > Bluetooth Set > Bluetooth: ON, then <<Pairing Reception>>.
+3. Pair HamOS as "HamOS-Cardputer". It connects automatically after the first pairing.
+4. When frequency is visible in the Radio application, the connection is complete.
 
-## Grove portunun diğer kullanımları (Ayarlar > Grove)
-- key: G1 = CW anahtar çıkışı, G2 = PTT çıkışı. Telsize bir transistör veya optokuplör üzerinden bağlayın (doğrudan bağlamayın).
-- paddle: G1 = nokta, G2 = çizgi, ortak uç GND. İambik B modu, yan ton hoparlörde.
-- wx: BME280 sensörü (G2 = SDA, G1 = SCL, 3.3 V, GND). Hava istasyonu.
-CAT kablosu takılıyken Grove başka işe kullanılamaz.
+## Other Grove uses (Settings > Grove)
+- key: G1 = CW key output, G2 = PTT output. Connect through a transistor or optocoupler (never directly).
+- paddle: G1 = dot, G2 = dash, common end GND. Iambic B mode, sidetone through the speaker.
+- wx: BME280 sensor (G2 = SDA, G1 = SCL, 3.3 V, GND). Weather station.
+Grove cannot be used for another purpose while the CAT cable is connected.
 
 ## PTT
-FT8, SSTV, PSK31, RTTY ve APRS gönderirken HamOS PTT'ye basar (Ayarlar: PTT for FT8/SSTV = 1). Ses Cardputer'ın hoparlöründen çıkar: telsizin mikrofonuna yakın tutun ya da VOX kullanın.
+HamOS keys PTT while transmitting FT8, SSTV, PSK31, RTTY or APRS (Settings: PTT for FT8/SSTV = 1). Audio comes from the Cardputer speaker: place it near the radio microphone or use VOX.
 
-## CW manipülatör
-1-6 hafızalar ({MYCALL}, {CALL}, {RST}, {NR}, {PARK} yer tutucuları), yazılan metin ENTER ile, hız = ve -. Çıkış sırası: Grove key hattı, telsizin kendi manipülatörü (CI-V, Kenwood, rigctld), yoksa sadece yan ton.
+## External line input
+Set `Audio input` in Settings to `port_a`. This uses the on-device Port A GPIO G1 and lets FT8, SSTV, PSK31, RTTY and APRS decode audio from a radio receiver or external encoder instead of the built-in microphone. The LoRa cap port is not used for line input.
 
-## Ses mesajı
-R ve 1-4 ile kaydedin, 1-4 ile PTT'ye basılarak çalınır. L: 1. mesajı aralıklarla tekrarlayan CQ döngüsü. Yarışma ve POTA'da sık kullanılır.
+Use an isolated, DC-blocked line-level adapter that attenuates the radio or encoder output to the ESP32 ADC range. Do not connect line-level or radio audio directly to G1. Port A cannot simultaneously carry CAT, CW key/PTT, paddle or weather signals.
+
+## CW keyer
+Keys 1-6 hold memories ({MYCALL}, {CALL}, {RST}, {NR}, {PARK} placeholders); type text and press ENTER; change speed with = and -. Output priority: Grove key line, radio's own keyer (CI-V, Kenwood, rigctld), otherwise sidetone only.
+
+## Voice keyer
+Press R and 1-4 to record. Press 1-4 to play it while PTT is active. L starts a CQ loop that repeats message 1 at intervals. Useful for contests and POTA.

@@ -6,8 +6,8 @@
 #include "core/Storage.h"
 #include "core/Ui.h"
 
-// Reading pages from /HamOS/guide on the SD card (UTF-8 text files, Turkish
-// letters are shown). Simple markup:
+// Reading English pages from /HamOS/guide on the SD card (UTF-8 text files).
+// Simple markup:
 //   # Title          (first line: the name in the list)
 //   ## Heading
 //   - bullet

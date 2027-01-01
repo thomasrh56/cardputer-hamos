@@ -1,44 +1,44 @@
-# Acil durum haberleşmesi
+# Emergency communications
 
-Afetlerde altyapı çöktüğünde amatör telsizciler haberleşmeye destek verir. Önceden hazırlık ve düzenli tatbikat şarttır.
+When infrastructure fails during a disaster, amateur radio operators provide communications support. Preparation and regular exercises are essential.
 
-## IARU 1. Bölge acil durum aktivite merkezleri (MHz)
+## IARU Region 1 emergency calling frequencies (MHz)
 3.760 - 7.110 - 14.300 - 18.160 - 21.360
 
-Bu frekanslarda acil durum trafiği varsa yayını bölmeyin ve mümkünse dinlemede kalın.
+If emergency traffic is present on these frequencies, do not interfere and remain available to listen.
 
-## Hazırlık
-- Şarjlı piller, güneş paneli veya araç şarjı
-- Basit bir HF anteni (dipol) ve VHF el telsizi
-- Yerel röle frekansları ve ton değerleri (Repeaters uygulaması)
-- Kâğıt kalem ve kâğıt log
-- Yerel acil durum ağının ve ulusal amatör telsiz derneğinin planı
+## Preparation
+- Charged batteries, solar panel or vehicle charger
+- A simple HF antenna (dipole) and VHF handheld
+- Local repeater frequencies and tones (Repeaters application)
+- Paper, pencil and log
+- Plans from your local emergency network and national amateur radio association
 
-## Mesaj
-Kısa ve net olun: kim, nerede, ne oldu, neye ihtiyaç var. Mesajları yazın, numaralayın ve okunduğunu teyit edin.
+## Message
+Be short and clear: who, where, what happened and what is needed. Write messages, number them and confirm receipt.
 
-## İnternetsiz araçlar
-Meshtastic ve LoRa-APRS, şebeke yokken kısa mesaj ve konum için kullanılabilir. HamOS'un harita, log ve rehberi internetsiz çalışır.
+## Off-grid tools
+Meshtastic and LoRa-APRS can carry short messages and positions when networks are unavailable. HamOS maps, log and guide also work offline.
 
-## HamOS acil durum modu
-- Açmak için: yan taraftaki G0 tuşunu 2 saniye basılı tutun (her ekrandan) ya da menüde "Emergency".
-- S: SOS. 5 saniye geri sayım olur; bu sırada herhangi bir tuş iptal eder. N: kısa bir not ekleyerek (ör. "bacak kırık").
-- SOS mesajı konum, grid ve pil durumunu içerir. Meshtastic, LoRa-APRS (acil durum simgesi) ve internet varsa APRS-IS üzerinden gider.
-- İlk 5 dakika her dakika, sonra 5 dakikada bir tekrarlanır. Ekranda kaç kez gittiği ve sonraki gönderim görünür.
-- "Mesh tekrarladı" yazısı, mesajınızın başka bir cihaza ulaştığını gösterir. Gelen cevaplar yeşil görünür.
-- X ve Y: SOS'u bitirir ve herkese "iyiyim" mesajı gönderir.
-- Ayarlarda "SOS APRS contacts": SOS ayrıca bu çağrı işaretlerine APRS mesajı olarak gider.
+## HamOS emergency mode
+- Open it by holding G0 for 2 seconds from any screen or by selecting Emergency from the menu.
+- S: SOS. A 5-second countdown starts; any key cancels it. N: add a short note (for example, "broken leg").
+- The SOS message includes position, grid and battery status. It is sent through Meshtastic, LoRa-APRS (with an emergency symbol) and APRS-IS if internet is available.
+- It repeats every minute for the first 5 minutes, then every 5 minutes. The screen shows send count and next send time.
+- "Repeated by the mesh" means another device received the message. Incoming replies appear in green.
+- X or Y stops SOS and sends "I'm OK" to everyone.
+- In Settings, "SOS APRS contacts": SOS is also sent as an APRS message to these callsigns.
 
-## Durum mesajları
-TAB ile ikinci sayfa. 1-6 tuşlarıyla tek seferlik mesaj: iyiyim, destek lazım, tıbbi yardım, su/yiyecek, mahsur kaldım, sığınağa gidiyorum. Tıbbi yardım ve mahsur kaldım acil çağrı olarak gider.
+## Status messages
+Press TAB for the second page. Keys 1-6 send: OK, need support, medical, water/food, trapped, going to shelter. Medical and trapped messages are sent as distress calls.
 
-## Güvenlik zamanlayıcısı
-T tuşu: 30, 60, 120, 240 dakika. Bu süre boyunca hiç tuşa basılmazsa son dakikada yüksek sesle uyarır; yine basılmazsa SOS kendiliğinden başlar ve siren açılır. Tek başına doğa yürüyüşünde kullanın.
+## Safety timer
+Press T to choose 30, 60, 120 or 240 minutes. If no key is pressed during that period, it sounds a loud warning in the final minute; if still ignored, SOS starts automatically and the siren sounds. Use it alone on hikes.
 
-## Siren, ışık, tasarruf
-- A: siren. Hoparlörden Mors SOS (... --- ...) çalar.
-- L: ışık. Ekran SOS ritminde yanıp söner; karanlıkta yerinizi belli eder.
-- P: tasarruf. Ekranı kısar ve WiFi'yi kapatır. LoRa ve GPS açık kalır.
+## Siren, light, power saving
+- A: siren. The speaker plays Morse SOS (... --- ...).
+- L: light. The screen flashes in the SOS rhythm to indicate your position in darkness.
+- P: power saving. The screen dims and WiFi stops. LoRa and GPS remain active.
 
-## Başkalarının çağrıları
-Mesh'te veya APRS'te SOS, MAYDAY, ACİL, YARDIM, EMERGENCY kelimeleri geçen bir mesaj gelirse hangi ekranda olursanız olun uyarı çalar ve mesaj kırmızı görünür.
+## Other stations' calls
+If a message in Mesh or APRS contains SOS, MAYDAY or EMERGENCY, the device alerts regardless of the active screen and the message appears red.

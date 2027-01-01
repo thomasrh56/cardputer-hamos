@@ -1,23 +1,23 @@
 # Meshtastic
 
-Meshtastic, LoRa radyolarıyla internetsiz mesajlaşma ağıdır. Her cihaz duyduğu mesajları tekrarlayarak ağı genişletir. HamOS, LoRa başlığı takılıyken normal Meshtastic cihazları ve telefonlarla konuşur.
+Meshtastic is an off-grid messaging network using LoRa radios. Each device rebroadcasts heard messages to extend the network. With the LoRa cap attached, HamOS communicates with normal Meshtastic devices and phones.
 
-## Varsayılanlar
-- Bölge EU_868, kanal LongFast, frekans 869.525 MHz
-- Genel kanal anahtarı (herkes okuyabilir)
-- En fazla 3 atlama (hop)
+## Defaults
+- Region EU_868, channel LongFast, frequency 869.525 MHz
+- Public channel key (readable by everyone)
+- Maximum 3 hops
 
-## Özel kanal
-Meshtastic uygulamasında kanalın adını ve base64 anahtarını görün; HamOS Settings içinde Mesh channel ve Mesh key alanlarına aynısını yazın.
+## Private channel
+In the Meshtastic app, find the channel name and Base64 key. Enter the same values in HamOS Settings under Mesh channel and Mesh key.
 
-## HamOS'ta neler var
-- Kanal mesajları, istasyon listesi (sinyal, atlama sayısı, mesafe, yön)
-- Mesajınızı başka bir cihaz tekrarlarsa yeşile döner: ağa ulaşmış demektir.
-- Konum paylaşımı varsayılan kapalıdır; açılırsa yaklaşık 3 km hassasiyetle gider.
-- HamOS başkalarının paketlerini tekrarlamaz (CLIENT_MUTE).
+## Features in HamOS
+- Channel messages and station list (signal, hop count, distance and direction)
+- If another device relays your message, it turns green: it reached the network.
+- Position sharing is off by default; when enabled, it is sent with approximately 3 km precision.
+- HamOS does not relay other devices' packets (CLIENT_MUTE).
 
-## Lisans notu
-Meshtastic, lisanssız ISM bandında çalışır ve şifreleme kullanır. Amatör frekanslarda şifreli yayın yapılamaz; bu yüzden Meshtastic amatör telsiz faaliyeti sayılmaz. Avrupa'da 869.525 MHz'de saatlik yayın süresi %10 ile sınırlıdır; HamOS bunu sayar ve sınırda bekler.
+## Licence note
+Meshtastic operates in licence-exempt ISM bands and uses encryption. Encrypted transmissions are not permitted on amateur frequencies, so Meshtastic is not considered amateur radio activity. In Europe, 869.525 MHz is limited to 10 percent airtime per hour; HamOS tracks this limit and waits before it would be exceeded.
 
-## LoRa modu
-Radyo aynı anda ya Meshtastic ya da LoRa-APRS çalıştırır. Seçim: Settings > LoRa mode (mesh veya aprs).
+## LoRa mode
+The radio runs either Meshtastic or LoRa-APRS at one time. Choose Settings > LoRa mode (mesh or aprs).

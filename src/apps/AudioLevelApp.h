@@ -84,7 +84,7 @@ public:
     void draw() override {
         ui::clearBody();
         ui::fill(0, ui::BODY_Y, ui::W, 12, ui::C_FOOT);
-        ui::text(4, ui::BODY_Y + 2, sending_ ? T("Send level (tone 1500 Hz)") : T("Receive level (microphone)"), ui::C_NOTICE);
+        ui::text(4, ui::BODY_Y + 2, sending_ ? T("Send level (tone 1500 Hz)") : T("Receive level (mic or line input)"), ui::C_NOTICE);
         int y = ui::BODY_Y + 18;
         if (!sending_) {
             // -60 dB .. 0 dB across the bar

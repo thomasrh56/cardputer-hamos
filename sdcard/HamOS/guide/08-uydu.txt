@@ -1,21 +1,21 @@
-# Amatör uydular
+# Amateur satellites
 
-Alçak yörüngedeki amatör uydular 10 - 15 dakika boyunca görünür ve el telsiziyle bile çalışılabilir. Satellites uygulaması geçiş zamanlarını, yönü ve Doppler kaymasını hesaplar.
+Low-earth-orbit amateur satellites are visible for 10-15 minutes and can be worked with a handheld radio. The Satellites application calculates pass times, direction and Doppler shift.
 
-## Başlarken
-- Satellites içinde U ile yörünge verisini indirin (WiFi gerekir). Veri SD karta yazılır, sonra internetsiz çalışır. Bir iki haftada bir yenileyin.
-- Konumunuz (grid veya GPS) ve doğru saat gerekir.
-- Max sütunu en yüksek yükselme açısıdır; 20 derece üstü geçişler kolaydır.
+## Getting started
+- In Satellites, press U to download orbit data (WiFi required). Data is saved to the SD card for offline use. Refresh it every few weeks.
+- Your position (grid or GPS) and an accurate clock are required.
+- The Max column is the highest elevation angle; passes above 20 degrees are usually easy.
 
 ## Doppler
-Uydu yaklaşırken frekans yükselir, uzaklaşırken düşer: 2 m'de en çok yaklaşık 3,5 kHz, 70 cm'de 10 kHz. FM uydularında 70 cm tarafını geçiş boyunca birkaç adımda ayarlayın.
+Frequency rises as the satellite approaches and falls as it moves away: about 3.5 kHz on 2 m and 10 kHz on 70 cm. On FM satellites, retune the 70 cm side in several steps during the pass.
 
-## Bilinen uydular
-- ISS: 145.800 MHz (ses ve SSTV yayınları), APRS digipeater 145.825 MHz
-- SO-50: FM röle; çıkış 436.795 MHz, giriş 145.850 MHz (67 Hz ton)
-- QO-100: sabit yörüngede, Türkiye'den görünür; giriş 2.4 GHz, çıkış 10.489 GHz (özel donanım gerekir)
+## Known satellites
+- ISS: 145.800 MHz (voice and SSTV), APRS digipeater 145.825 MHz
+- SO-50: FM repeater; output 436.795 MHz, input 145.850 MHz (67 Hz tone)
+- QO-100: geostationary, visible from Turkey; uplink 2.4 GHz, downlink 10.489 GHz (special equipment required)
 
-> Uydular zamanla devre dışı kalabilir; güncel durum için AMSAT sayfalarına bakın.
+> Satellites may become inactive. Check current status on the AMSAT pages.
 
-## Görgü kuralları
-FM uydularında kısa konuşun: çağrı işareti ve grid yeterlidir. Uyduyu duyamıyorsanız yayın yapmayın.
+## Operating etiquette
+Keep FM satellite transmissions short: callsign and grid are sufficient. Do not transmit if you cannot hear the satellite.

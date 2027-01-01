@@ -1,29 +1,29 @@
-# APRS ve LoRa-APRS
+# APRS and LoRa-APRS
 
-APRS (Automatic Packet Reporting System), konum, kısa mesaj ve hava durumu gibi bilgileri paket olarak yayınlayan bir ağdır. Avrupa ve Türkiye'de VHF frekansı 144.800 MHz'dir (1200 baud AFSK).
+APRS (Automatic Packet Reporting System) is a packet network for publishing position, short messages and weather. In Europe and Turkey, the VHF frequency is 144.800 MHz (1200 baud AFSK).
 
-## SSID (çağrı işaretinin sonundaki ek)
-- -0 veya eksiz: ana istasyon
-- -5: akıllı telefon
-- -7: el telsizi
-- -9: araç
-- -10: internet veya iGate
-- -13: hava durumu istasyonu
+## SSID (suffix on the callsign)
+- -0 or none: primary station
+- -5: smartphone
+- -7: handheld radio
+- -9: vehicle
+- -10: internet or iGate
+- -13: weather station
 
-## Yol (path)
-Araçta ve el telsizinde WIDE1-1,WIDE2-1 yaygındır. Sabit istasyonlar daha kısa yol kullanmalıdır. Gereksiz uzun yol ağı tıkar.
+## Path
+WIDE1-1,WIDE2-1 is common for vehicles and handhelds. Fixed stations should use shorter paths. An unnecessarily long path can congest the network.
 
 ## APRS-IS
-APRS'in internet tarafıdır. HamOS, Settings > APRS-IS = 1 ile bağlanır, yakın istasyonları listeler ve mesajlaşır. Bağlantı için çağrı işaretinizden hesaplanan passcode kullanılır; HamOS bunu kendisi hesaplar.
+This is the internet side of APRS. In HamOS, set Settings > APRS-IS = 1 to connect, list nearby stations and exchange messages. The passcode is calculated from your callsign; HamOS calculates it automatically.
 
 ## LoRa-APRS (433.775 MHz)
-LoRa modülasyonuyla çalışan APRS'tir; düşük güçle uzun mesafe sağlar. Ayarlar: SF12, 125 kHz, CR 4/5. HamOS'ta Settings > LoRa mode = aprs yapın. Bu durumda Meshtastic kapanır, radyo 433.775 MHz'e geçer.
-- Duyulan LoRa istasyonları APRS listesinde LoRa etiketiyle görünür.
-- B: konumunuzu LoRa'dan gönderir. LoRa beacon min ile otomatik aralık verilebilir (en az 5 dakika).
-- LoRa iGate = 1: duyduğunuz LoRa paketlerini APRS-IS'e aktarır (yalnızca alıcı iGate).
+LoRa-APRS uses LoRa modulation for lower-power, longer-range APRS. Settings: SF12, 125 kHz, CR 4/5. In HamOS, set Settings > LoRa mode = aprs. Meshtastic then stops and the radio operates at 433.775 MHz.
+- Heard LoRa stations appear in the APRS list with a LoRa label.
+- B sends your position over LoRa. LoRa beacon min sets the automatic interval (minimum 5 minutes).
+- LoRa iGate = 1 forwards heard LoRa packets to APRS-IS (receive iGate only).
 
-## Ses modemi
-APRS uygulamasının üçüncü sayfası 1200 baud modemdir: 144.800'e ayarlı bir telsizi Cardputer'ın yanına koyarsanız paketleri mikrofondan çözer. B tuşu konum paketinizi hoparlörden çalar; VOX'lu bir telsizle gönderilebilir.
+## Audio modem
+The third page of the APRS application is a 1200 baud modem. Place a radio tuned to 144.800 next to the Cardputer and packets are decoded from the microphone. B plays your position packet through the speaker; it can be transmitted with a VOX-enabled radio.
 
-## Mesajlaşma
-Messages sayfasında ÇAĞRI mesaj yazıp ENTER. Karşı taraf onaylarsa mesaj yeşile döner. LoRa-APRS açıksa mesajlar LoRa'dan gider.
+## Messaging
+On the Messages page, enter CALLSIGN message and press ENTER. If the other station acknowledges it, the message turns green. When LoRa-APRS is enabled, messages are sent over LoRa.

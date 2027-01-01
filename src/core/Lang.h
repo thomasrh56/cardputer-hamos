@@ -1,6 +1,4 @@
-// Interface language. Code is written with English text wrapped in T("...");
-// with the "lang" setting = tr, T() returns the Turkish translation from
-// Lang.cpp (English when there is none yet).
+// Interface language. The device help and interface are English.
 #pragma once
 #include <string>
 

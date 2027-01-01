@@ -1,22 +1,22 @@
-# Yayılım (propagasyon)
+# Propagation
 
-HF sinyalleri iyonosferden yansıyarak uzak mesafelere gider. Yansıma, Güneş'in etkinliğine, günün saatine ve mevsime bağlıdır. Solar uygulaması güncel değerleri gösterir.
+HF signals travel long distances by reflecting from the ionosphere. Reflection depends on solar activity, time of day and season. The Solar application shows current values.
 
-## Göstergeler
-- SFI (güneş akısı): 70 düşük, 100 - 150 iyi, 150 üstü çok iyi. Yüksek SFI üst bantları (15, 12, 10 m) açar.
-- K indeksi: 0 - 2 sakin ve iyi, 3 dalgalı, 4 ve üstü manyetik fırtına; özellikle kutup yolları kapanır.
-- A indeksi: günlük ortalama; 10'un altı iyi.
-- SN: güneş lekesi sayısı.
+## Indicators
+- SFI (solar flux): 70 is low, 100-150 is good, above 150 is very good. High SFI opens the higher bands (15, 12 and 10 m).
+- K index: 0-2 is quiet and good; 3 is unsettled; 4 or higher indicates a geomagnetic storm, especially closing polar paths.
+- A index: daily average; below 10 is good.
+- SN: sunspot number.
 
-## Bantların karakteri
-- 160 ve 80 m: gece ve kışın uzak mesafe. Gündüz D tabakası sinyali yutar.
-- 40 m: gündüz yakın (Türkiye içi), gece uzak mesafe.
-- 30 ve 20 m: gündüzün çalışkan bantları; 20 m dünyanın her yerine açılır.
-- 17, 15, 12, 10 m: güneş etkinliği yüksekken gündüz mükemmel, düşükken kapalı olabilir.
-- 6 m: yazın sporadik E ile 1000 - 2000 km ani açılımlar.
+## Band characteristics
+- 160 and 80 m: long distance at night and in winter. The daytime D layer absorbs signals.
+- 40 m: local contacts during the day, long-distance contacts at night.
+- 30 and 20 m: reliable daytime bands; 20 m can reach around the world.
+- 17, 15, 12 and 10 m: excellent during daylight with high solar activity, and may close when activity is low.
+- 6 m: summer sporadic-E openings can extend over 1000-2000 km.
 
-## Gri hat
-Gün doğumu ve gün batımı sırasında, alacakaranlık çizgisi boyunca alçak bantlarda sinyaller güçlenir. Solar uygulaması konumunuz için gün doğumu ve batımını gösterir.
+## Grey line
+Around sunrise and sunset, signals on the lower bands can strengthen along the twilight boundary. The Solar application shows sunrise and sunset for your position.
 
-## VHF ve UHF
-Normalde görüş hattı kadardır. Yüksek basınç ve sıcaklık terslemesinde (troposferik yayılım) yüzlerce kilometreye ulaşabilir.
+## VHF and UHF
+Propagation is normally line of sight. Temperature inversions and high pressure (tropospheric ducting) can extend range to hundreds of kilometres.

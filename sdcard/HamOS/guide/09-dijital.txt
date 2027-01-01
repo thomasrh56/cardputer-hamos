@@ -1,20 +1,20 @@
-# SSTV, PSK31, RTTY ve CW
+# SSTV, PSK31, RTTY and CW
 
 ## SSTV
-Yavaş taramalı televizyon: bir resmi sesle gönderir. HamOS SSTV uygulaması mikrofondan resim alır ve SD karttaki resimleri gönderir.
-- Martin M1 (yaklaşık 114 s) ve Scottie S1 (110 s): HF'de en yaygın
-- Robot 36 (36 s): hızlı, renkli
-- PD120: ISS etkinliklerinde sık kullanılır
-- Frekanslar: 14.230, 21.340, 28.680, 144.500 MHz
+Slow-scan television sends an image as audio. The HamOS SSTV application receives images through the microphone and sends images stored on the SD card.
+- Martin M1 (about 114 s) and Scottie S1 (110 s): most common on HF
+- Robot 36 (36 s): fast, colour
+- PD120: commonly used for ISS events
+- Frequencies: 14.230, 21.340, 28.680, 144.500 MHz
 
 ## PSK31
-31,25 baud, çok dar (yaklaşık 60 Hz) klavye sohbeti modu. Su şelalesi (waterfall) üzerinde sinyalin üstüne gelip seçersiniz. Frekanslar: 3.580, 7.040, 14.070, 21.070, 28.120 MHz (USB).
+31.25 baud, narrow (about 60 Hz) keyboard chat mode. Select a signal on the waterfall. Frequencies: 3.580, 7.040, 14.070, 21.070, 28.120 MHz (USB).
 
 ## RTTY
-45,45 baud, 170 Hz kaydırma. Contest'lerde yaygındır. Ters (reverse) sinyal görürseniz R tuşuyla çevirin.
+45.45 baud, 170 Hz shift. Common in contests. If the signal is reversed, press R to reverse it.
 
 ## CW (Mors)
-En dar ve en verimli mod. Decoder uygulaması mikrofondan Mors çözer; hızı kendisi bulur. Morse uygulaması öğrenmek içindir.
+The narrowest and most efficient mode. The Decoder application decodes Morse from the microphone and determines the speed. The Morse application is for learning.
 
-## Ses bağlantısı
-Mikrofonla almak kolaydır ama ortam gürültüsü hassasiyeti düşürür. Göndermek için kulaklık çıkışını telsizin data veya mikrofon girişine bağlamak en temiz yoldur.
+## Audio connection
+Receiving through the microphone is easy, but background noise reduces sensitivity. For transmitting, connecting the headphone output to the radio's data or microphone input is the cleanest method.

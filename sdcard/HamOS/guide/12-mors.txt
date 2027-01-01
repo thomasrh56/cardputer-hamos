@@ -1,39 +1,39 @@
-# Mors kodu ve CW kısaltmaları
+# Morse code and CW abbreviations
 
-## Öğrenme
-Koch yöntemi: işaretler baştan hedef hızda (örneğin 18 - 20 WPM) çalınır; önce iki harfle başlanır, %90 doğruluğa ulaşınca bir harf eklenir. Morse uygulamasının TRAIN sayfası böyle çalışır. Her gün 10 - 15 dakika, uzun ve seyrek çalışmadan daha etkilidir.
+## Learning
+The Koch method plays characters at the target speed from the start (for example 18-20 WPM). Start with two characters, then add another after reaching 90 percent accuracy. The Morse application's TRAIN page uses this method. Daily 10-15 minute sessions are more effective than infrequent long sessions.
 
-## Sık kullanılan kısaltmalar
-- CQ: genel çağrı
-- DE: burası (çağrı işaretinden önce)
-- K: devam et, KN: yalnızca çağrılan istasyon devam etsin
-- AR: mesaj sonu, SK: QSO sonu
-- R: aldım, RST: sinyal raporu, 5NN: 599
-- TNX, TU: teşekkürler
-- FB: harika, OM: telsizci arkadaş, YL: bayan telsizci
-- UR: sizin, HR: burada, ES: ve, PSE: lütfen
-- AGN: tekrar, WX: hava, RIG: telsiz, ANT: anten, PWR: güç
-- CUL: görüşmek üzere, GM / GA / GE: günaydın / iyi öğleden sonralar / iyi akşamlar
-- 73: iyi dilekler, 88: sevgiler
+## Common abbreviations
+- CQ: general call
+- DE: this is (before the callsign)
+- K: go ahead, KN: only the called station should reply
+- AR: end of message, SK: end of QSO
+- R: received, RST: signal report, 5NN: 599
+- TNX, TU: thanks
+- FB: excellent, OM: radio operator friend, YL: woman operator
+- UR: your, HR: here, ES: and, PSE: please
+- AGN: again, WX: weather, RIG: radio, ANT: antenna, PWR: power
+- CUL: see you later, GM / GA / GE: good morning / afternoon / evening
+- 73: best regards, 88: love and kisses
 
-## Kısa bir CW QSO
-CQ CQ DE TA3BLD K ... TA3BLD DE DL1ABC K ... DL1ABC DE TA3BLD GM UR 599 599 NAME ALI QTH IZMIR HW? BK ... (bilgi alışverişi) ... TNX QSO 73 SK
+## Short CW QSO
+CQ CQ DE TA3BLD K ... TA3BLD DE DL1ABC K ... DL1ABC DE TA3BLD GM UR 599 599 NAME ALI QTH IZMIR HW? BK ... (exchange information) ... TNX QSO 73 SK
 
-## Manipülatör (paddle) veya düz anahtar bağlama
-İki tuşlu manipülatör ya da tek kontaklı düz anahtar iki boş pine bağlanır. Mors uygulamasında ton ve ekranda harfler verir (TRAIN sayfasında cevap olarak sayılır, telsizi anahtarlamaz); CW manip. uygulamasında telsizi anahtarlar. Ayarlar:
-- Pedal/anahtar 0/1: 1 açık
-- Pedal iambic/simple/straight: iambic basılı tutunca tekrar eder, iki tuşa birden basınca nokta-çizgi sırayla; simple her basışta tek nokta veya tek çizgi; straight düz anahtar, süreyi siz belirlersiniz
-- Pedal nokta/key GPIO ve Pedal çiz. GPIO: 1 ve 2 (Grove G1/G2); cap takılı değilse üst konnektörden 3 4 5 6 13 15 de olur. Düz anahtar nokta pinini kullanır.
-- Pedal kontak gnd/3v3: gnd ise her kontak GND'ye kapanır, 3v3 ise 3V3'e kapanır. Direnç gerekmez, içeride hazır.
-- Pedal nokta/çizgi takas: 1 ise nokta ve çizgi yer değiştirir (solak kullanım)
-- Pedal her sayfada TX 0/1: 1 (varsayılan) ise pedal her sayfadan telsizi anahtarlar, başka uygulamalara bakarken de CW gönderebilirsiniz; 0 ise sadece CW manip. sayfasında. Mors sayfası asla yayın yapmaz.
-- Telsiz anahtarlandığı sürece üst çubukta kırmızı TX yanar.
-- Mors çalışma WPM: Mors uygulamasının hızı; uygulamada Fn + ; ve Fn + . ile de değişir
-- Bastığınız anda harfin noktaları ve çizgileri ekranda görünür (o an çalan kırmızı), harf bitince yazıya dönüşür.
-> Cap takılıyken cap'in pinleri, telsiz kablosu / key / hava sensörü varken Grove pinleri kullanılamaz; Morse ekranı nedenini yazar. Pinlere asla 5 V bağlamayın.
+## Connecting a paddle or straight key
+A two-button paddle or single-contact straight key connects to two GPIO pins. The Morse application only produces the tone and shows characters (answers in TRAIN count as answers but it does not key the radio); the CW keyer application keys the radio. Settings:
+- Paddle/key 0/1: 1 enables it
+- Paddle iambic/simple/straight: iambic repeats dots or dashes while held and alternates both sides when both are pressed; simple sends one dot or dash per press; straight lets you determine the duration
+- Paddle dot/key GPIO and Paddle dash GPIO: 1 and 2 (Grove G1/G2); if no cap is attached, pins 3, 4, 5, 6, 13 or 15 are available on the top connector. Straight keys use the dot pin.
+- Paddle contact gnd/3v3: gnd closes each contact to GND; 3v3 closes it to 3V3. No resistor is required and pull-ups are built in.
+- Paddle dot/dash swap: 1 swaps dot and dash (for left-handed use)
+- Paddle TX on every page 0/1: 1 (default) keys the radio from every page, allowing CW from other applications; 0 allows it only on the CW keyer page. The Morse page never transmits.
+- While the radio is keyed, red TX appears in the status bar.
+- Morse practice WPM: speed in the Morse application; it can also be changed in that application with Fn + ; and Fn + .
+- The current dots and dashes appear as they are pressed (red while sounding); when the character ends, it becomes text.
+> When a cap is attached, its pins, or radio cable / key / weather sensor may make Grove pins unavailable; the Morse screen explains why. Never apply 5 V to the pins.
 
-## Gönderirken TX satırı
-CW manip. bir hafızayı veya yazdığınızı gönderirken TX satırı çıkar: giden harf işaretli, altında noktalar ve çizgiler, o an anahtarlanan kırmızı; bitince "Gitti" yazar. Telsize bağlıyken ses duymasanız da gönderildiğini görürsünüz. Telsiz CAT ile kendi keyer'ıyla gönderiyorsa (~ işareti) gösterim CW hızına göre tahminidir.
+## TX line while transmitting
+When the CW keyer sends a memory or typed text, it shows the TX line: sent characters are marked, dots and dashes appear below, and the current character is red; when complete, it shows "Sent". Even if you cannot hear the audio while connected to a radio, you can see that it transmitted. If CAT controls the radio's own keyer, the approximate waveform is estimated from CW speed.
 
-## Ses ve parlaklık
-Her ekranda Fn + = sesi açar, Fn + - kısar; Fn + ] ekranı parlatır, Fn + [ karartır. Tek ses ayarı vardır: bip'ler, CW tonu ve telsize giden ses aynıdır.
+## Audio and brightness
+On every screen, Fn + = raises volume and Fn + - lowers it; Fn + ] brightens the screen and Fn + [ dims it. One volume setting controls beeps, CW tone and audio sent to the radio.
